@@ -1,0 +1,1504 @@
+<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><title>PIXEL LIFE</title><meta name="claude:search" content="PIXEL LIFE：像素風生活管理工具，可新增任務、查看行事曆、佈置貓咪家園。"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="PIXEL LIFE"><style>.pixel-life{padding-top:env(safe-area-inset-top)}:root{color-scheme:light}body{background:#F3EBDD}
+:root {
+  font-family: "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+  color: #66594F;
+  background: #F3EBDD;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+
+  --paper: #F3EBDD;
+  --coffee: #66594F;
+  --sage: #9EAE91;
+  --orange: #DDA66E;
+  --blue: #91A8B8;
+  --pink: #D6B9A9;
+  --white: #FFFDF8;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+}
+
+button {
+  font: inherit;
+}
+
+#app {
+  width: 100%;
+  min-height: 100vh;
+}
+
+.pixel-life {
+  width: 100%;
+  max-width: 600px;
+  min-height: 100vh;
+  margin: 0 auto;
+  padding-bottom: 100px;
+}
+
+.top-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 28px 24px 20px;
+}
+
+.eyebrow {
+  margin: 0 0 5px;
+  color: #9B8B7D;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+.top-bar h1 {
+  margin: 0;
+  color: var(--coffee);
+  font-size: 25px;
+  letter-spacing: 2px;
+}
+
+.level-badge {
+  padding: 9px 14px;
+  border: 1px solid #D6C8B7;
+  border-radius: 20px;
+  color: var(--coffee);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+main {
+  padding: 0 20px;
+}
+
+.welcome-card {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  min-height: 170px;
+  padding: 24px;
+  border: 1px solid #E5D8C6;
+  border-radius: 20px;
+  background: var(--white);
+  box-shadow: 0 5px 15px rgba(102, 89, 79, 0.05);
+}
+
+.welcome-text h2 {
+  margin: 8px 0;
+  font-size: 19px;
+}
+
+.welcome-text > p:last-child {
+  margin: 0;
+  color: #968779;
+  font-size: 12px;
+}
+
+.cat-placeholder {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  width: 100px;
+  height: 110px;
+  border: 1px dashed #D6B9A9;
+  border-radius: 16px;
+  background: #F8F0E8;
+}
+
+.cat-placeholder span {
+  font-size: 35px;
+}
+
+.cat-placeholder small {
+  margin-top: 5px;
+  color: #A18D7D;
+  font-size: 9px;
+  letter-spacing: 1px;
+}
+
+.status-section,
+.task-section {
+  margin-top: 30px;
+}
+
+.section-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 14px;
+}
+
+.section-heading h2 {
+  margin: 0;
+  font-size: 17px;
+}
+
+.section-heading > span {
+  color: #A69787;
+  font-size: 9px;
+  letter-spacing: 1.5px;
+}
+
+.status-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+}
+
+.status-card {
+  min-height: 135px;
+  padding: 16px;
+  border: 1px solid rgba(102, 89, 79, 0.08);
+  border-radius: 16px;
+  background: var(--white);
+}
+
+.status-icon {
+  font-size: 21px;
+}
+
+.status-card h3 {
+  margin: 8px 0;
+  font-size: 14px;
+}
+
+.status-card small {
+  color: #9B8D80;
+  font-size: 10px;
+}
+
+.status-bar {
+  height: 6px;
+  margin: 10px 0 7px;
+  overflow: hidden;
+  border-radius: 10px;
+  background: #EEE8DF;
+}
+
+.status-bar span {
+  display: block;
+  width: 45%;
+  height: 100%;
+  border-radius: 10px;
+}
+
+.work .status-bar span {
+  background: var(--orange);
+}
+
+.life .status-bar span {
+  background: var(--sage);
+}
+
+.health .status-bar span {
+  background: var(--blue);
+}
+
+.growth .status-bar span {
+  background: var(--pink);
+}
+
+.task-card {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 16px;
+  border: 1px solid #E5D8C6;
+  border-radius: 15px;
+  background: var(--white);
+}
+
+.task-check {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-shrink: 0;
+  width: 25px;
+  height: 25px;
+  border: 1px solid var(--sage);
+  border-radius: 8px;
+  color: var(--sage);
+}
+
+.task-card h3 {
+  margin: 0 0 5px;
+  font-size: 12px;
+}
+
+.task-card p {
+  margin: 0;
+  color: #A29487;
+  font-size: 10px;
+}
+
+.task-reward {
+  margin-left: auto;
+  color: #C18E59;
+  font-size: 10px;
+  white-space: nowrap;
+}
+
+.quote-card {
+  margin-top: 24px;
+  padding: 20px;
+  border-radius: 15px;
+  background: #EAE1D3;
+  text-align: center;
+}
+
+.quote-card p {
+  margin: 5px 0;
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+.quote-card span {
+  display: block;
+  margin-top: 12px;
+  color: #A29487;
+  font-size: 8px;
+  letter-spacing: 1.5px;
+}
+
+.bottom-nav {
+  position: fixed;
+  z-index: 10;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  max-width: 600px;
+  min-height: 76px;
+  margin: 0 auto;
+  padding: 8px 10px calc(8px + env(safe-area-inset-bottom));
+  border-top: 1px solid #E5D8C6;
+  background: rgba(255, 253, 248, 0.97);
+}
+
+.nav-item {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 0;
+  border: none;
+  background: transparent;
+  color: #A29487;
+  cursor: pointer;
+}
+
+.nav-item span {
+  font-size: 22px;
+}
+
+.nav-item small {
+  font-size: 10px;
+}
+
+.nav-item.active {
+  color: #7F9273;
+  font-weight: 700;
+}
+
+@media (min-width: 601px) {
+  body {
+    padding: 20px 0;
+  }
+
+  .pixel-life {
+    min-height: calc(100vh - 40px);
+    border: 1px solid #E5D8C6;
+    border-radius: 20px;
+    background: var(--paper);
+  }
+
+  .bottom-nav {
+    bottom: 20px;
+    border-radius: 0 0 20px 20px;
+  }
+}
+.page-hidden {
+  display: none !important;
+}
+/* 手機版子頁面左右留白 */
+#tasks-page,
+#calendar-page,
+#achievements-page,
+#settings-page {
+  padding: 0 20px;
+}
+.task-form { display: grid; gap: 8px; margin-bottom: 12px; }
+.task-form :is(input, select, textarea, button), .task-item button { min-height: 48px; min-width: 48px; font-size: 16px; box-sizing: border-box; max-width: 100%; }
+#tasks-page .task-item { flex-wrap: wrap; }
+#tasks-page .task-item span { flex: 1 0 100%; overflow-wrap: anywhere; }
+.calendar-grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 2px; text-align: center; }
+.calendar-grid button { min-height: 48px; padding: 0; white-space: pre-line; font-size: 14px; }
+.calendar-grid button[aria-pressed="true"] { background: #9EAE91; }
+.calendar-grid .is-today { border: 2px solid #DDA66E; }
+.calendar-bar { display: flex; justify-content: space-between; align-items: center; }
+.calendar-bar button, .calendar-export, #calendar-page details button { min-height: 48px; }
+#calendar-page summary { padding: 12px 0; overflow-wrap: anywhere; }
+
+.rooms{display:flex;gap:6px;margin-bottom:8px}
+#home-room button{font:inherit;color:#66594F;background:#fff9ee;border:2px solid #D6B9A9;border-radius:8px;padding:6px 10px;min-height:40px}
+#home-room .on{background:#DDA66E}
+#home-room button:disabled{opacity:.5}
+.room{position:relative;height:190px;overflow:hidden;border:3px solid #66594F;border-radius:12px;background:linear-gradient(#F3EBDD 65%,#D6B9A9 65%)}
+.room.sun{background:linear-gradient(#dce6ea 65%,#DDA66E 65%)}
+.room.study{background:linear-gradient(#dfe4d8 65%,#b59a86 65%)}
+#home-room .furniture,#home-room .cat{position:absolute;transform:translateX(-50%);background:none;border:0;padding:0}
+.furniture{bottom:42px;font-size:36px!important}
+.cat{bottom:8px;width:64px;transition:left 1.5s ease-in-out;z-index:1}
+.shop-row{display:flex;justify-content:space-between;align-items:center;padding:4px 0}
+
+/* Cozy Pixel */
+:root{--paper:#F5EBD7;--white:#FFF6E5;--coffee:#49372B;color:#49372B;background:#F5EBD7}
+body{background:#F5EBD7 radial-gradient(#b98a5822 1px,transparent 1px) 0 0/8px 8px}
+.status-card,.task-card,.task-item,.quote-card,#home-room,.exp-info,.level-badge{border:2px solid #B98A58;border-radius:6px;background:#FFF6E5;box-shadow:inset 0 0 0 2px #FFF6E5,inset 0 0 0 3px #d9bd95,3px 3px 0 #b98a5855}
+#home-room,.task-item{padding:10px}.status-card{min-height:0}
+h1,h2{font-family:"Courier New",monospace,"Noto Sans TC";text-shadow:2px 2px 0 #D9A94F66}
+button,input,select,textarea{border-radius:4px!important}
+main button,section button{min-height:44px;border:2px solid #B98A58;background:#FFF6E5;color:#49372B;box-shadow:0 2px 0 #B98A58}
+button:active{transform:translateY(2px)}button:focus-visible{outline:3px solid #8FA8B4}
+.bottom-nav{border-top:3px double #B98A58;background:#FFF6E5}
+#home-room .room{height:220px}#home-room .furniture{width:44px;bottom:34px;box-shadow:none;background:none;border:0}
+#home-room .furniture.rug{bottom:2px}#home-room .furniture.frame{bottom:135px}#home-room .furniture.on{outline:3px dashed #49372B}
+#home-room .cat{box-shadow:none;border:0;background:none}
+.window{position:absolute;left:14px;top:16px;width:56px;height:52px;background:#8FA8B4;border:4px solid #B98A58;box-shadow:inset 0 0 0 2px #FFF6E5}
+.slots{display:grid;grid-template-columns:repeat(6,1fr);gap:4px;margin-bottom:8px}.rooms{flex-wrap:wrap}
+.shop-row svg{width:24px;height:24px;vertical-align:middle}
+.task-item{margin-bottom:10px}.task-item .task-info{display:block;width:100%;text-align:left;border:0;box-shadow:none}
+.badge{text-align:center;color:#b9a992}.badge h3,.badge small{color:#49372B}.badge.got{color:#D9A94F;background:#fff0c9}
+
+.task-form fieldset{border:0;padding:0;margin:0;min-width:0}.task-form fieldset>*{width:100%;margin-bottom:8px}.task-form .chip{display:inline-block;width:50%;padding:3px}
+.chip input{position:absolute;opacity:0}.chip span{display:block;padding:12px;text-align:center;border:2px solid #B98A58;border-radius:4px}.chip input:checked+span{background:#D9A94F}
+summary{min-height:44px;line-height:44px}
+#home-room .room{height:auto;aspect-ratio:4/3;background:#322926;--l:#dcb994;--r:#c29a74}
+#home-room .room.sun{--l:#b9c7d6;--r:#98a9bd}#home-room .room.study{--l:#c5d3ae;--r:#a4b68c}
+.scene{position:absolute;inset:0;width:100%;height:100%}.wall-l{fill:var(--l)}.wall-r{fill:var(--r)}
+#home-room .furniture,#home-room .furniture.rug,#home-room .furniture.frame{width:17%;bottom:auto;min-height:0;transform:translate(-50%,-70%)}
+#home-room .furniture.frame{transform:translate(-50%,-150%)}#home-room .furniture.rug{width:26%}
+#home-room .cat{width:17%;bottom:4%;z-index:2}
+#home-room .spot{position:absolute;transform:translate(-50%,-50%);width:36px;min-height:36px;padding:0;z-index:3;opacity:.92}
+.shop-row svg{width:36px;height:36px}
+#home-room .cat{bottom:auto;transform:translate(-50%,-90%);transition:left 1.5s linear,top 1.5s linear}
+.cat.walking svg{animation:hop .3s steps(2) infinite}@keyframes hop{50%{transform:translateY(-4px)}}
+@media (prefers-reduced-motion:reduce){#home-room .cat{transition:none}.cat.walking svg{animation:none}}
+.exp-info{padding:6px 10px}.exp-text{display:flex;justify-content:space-between;gap:8px;font-size:11px;white-space:nowrap}.task-box>summary{font-weight:700}
+.day-box{margin-top:12px}.day-box>summary{font-weight:700}
+.cat .nap,.cat.sleeping .sit{display:none}.cat.sleeping .nap{display:inline}
+.copy-ask button{margin-right:8px}.copy-ask textarea{display:block;width:100%}
+</style></head><body><div id="app"></div><script>const M={};
+;(()=>{
+// 暫定預設（可調整）：每級需求 = 100 + (目前等級 - 1) * 50，最高 Lv.100
+const MAX_LEVEL = 100
+const expForNextLevel = (level) => 100 + (level - 1) * 50
+const totalExpForLevel = (level) => 25 * (level - 1) * (level + 2)
+
+function levelFromExp(exp) {
+  let level = 1
+  while (level < MAX_LEVEL && exp >= totalExpForLevel(level + 1)) level++
+  return level
+}
+
+// 舊版程式寫入的 level（少算一級）。只供驗證時接受既有資料，不改寫。
+function legacyLevelFromExp(exp) {
+  const old = (i) => [0, 100, 250, 450, 700, 1000][i] ?? 1000 + (i - 5) * 300
+  let level = 1
+  while (exp >= old(level + 1)) level++
+  return level
+}
+
+;Object.assign(M,{MAX_LEVEL,expForNextLevel,totalExpForLevel,levelFromExp,legacyLevelFromExp})
+})();
+;(()=>{
+const { levelFromExp } = M
+
+const CATEGORIES = { work: '工作', life: '生活', health: '健康', growth: '成長' }
+const DIFFICULTIES = {
+  easy: { label: '簡單', exp: 5, coins: 3 },
+  normal: { label: '普通', exp: 10, coins: 5 },
+  hard: { label: '困難', exp: 20, coins: 10 },
+  major: { label: '重要／大型', exp: 30, coins: 15 }
+}
+const today = () => new Date().toLocaleDateString('sv')
+const nextId = (tasks) => Math.max(Date.now(), ...tasks.map((t) => t.id + 1))
+
+// 以下皆為純函式，回傳新資料
+function saveTask(data, fields, id) {
+  const next = structuredClone(data)
+  let task = next.tasks.find((t) => t.id === id)
+  if (!task) next.tasks.push((task = { id: nextId(next.tasks), completed: false, expClaimed: false }))
+  Object.assign(task, fields)
+  if (!task.expClaimed) task.exp = DIFFICULTIES[task.difficulty].exp
+  return next
+}
+
+function toggleTask(data, id) {
+  const next = structuredClone(data)
+  const task = next.tasks.find((t) => t.id === id)
+  task.completed = !task.completed
+  if (task.completed && !task.expClaimed) {
+    const { coins } = DIFFICULTIES[task.difficulty]
+    next.rewardLedger.push({ taskId: id, exp: task.exp, coins, at: new Date().toISOString() })
+    next.experience += task.exp
+    next.coins += coins
+    next.level = levelFromExp(next.experience)
+    task.expClaimed = true
+  }
+  return next
+}
+
+const removeTask = (data, id) => ({ ...data, tasks: data.tasks.filter((t) => t.id !== id) })
+
+function copyTask(data, id) {
+  const { title, category, difficulty, date, notes } = data.tasks.find((t) => t.id === id)
+  return saveTask(data, { title, category, difficulty, date, notes })
+}
+
+;Object.assign(M,{CATEGORIES,DIFFICULTIES,today,saveTask,toggleTask,removeTask,copyTask})
+})();
+;(()=>{
+const pad = (n) => String(n).padStart(2, '0')
+const dateKey = (y, m, d) => new Date(Date.UTC(y, m, d)).toISOString().slice(0, 10)
+
+// 回傳月曆格子：月初前的空格為 null
+function monthCells(year, month) {
+  const lead = new Date(Date.UTC(year, month, 1)).getUTCDay()
+  const days = new Date(Date.UTC(year, month + 1, 0)).getUTCDate()
+  return [...Array(lead).fill(null), ...Array.from({ length: days }, (_, i) => dateKey(year, month, i + 1))]
+}
+
+const escape = (s) => s.replace(/\\/g, '\\\\').replace(/[;,]/g, '\\$&').replace(/\r?\n|\r/g, '\\n')
+
+// ICS 規定每行最多 75 bytes，且不可切開中文字
+function fold(line) {
+  const encoder = new TextEncoder()
+  let out = ''
+  let size = 0
+  for (const char of line) {
+    const bytes = encoder.encode(char).length
+    if (size + bytes > 75) {
+      out += '\r\n '
+      size = 1
+    }
+    out += char
+    size += bytes
+  }
+  return out
+}
+
+function toICS(tasks, now = new Date()) {
+  const stamp = `${now.getUTCFullYear()}${pad(now.getUTCMonth() + 1)}${pad(now.getUTCDate())}T${pad(now.getUTCHours())}${pad(now.getUTCMinutes())}${pad(now.getUTCSeconds())}Z`
+  const events = tasks.filter((t) => t.date).flatMap((t) => {
+    const [y, m, d] = t.date.split('-').map(Number)
+    return [
+      'BEGIN:VEVENT',
+      `UID:task-${t.id}@pixel-life`,
+      `DTSTAMP:${stamp}`,
+      `DTSTART;VALUE=DATE:${t.date.replaceAll('-', '')}`,
+      `DTEND;VALUE=DATE:${dateKey(y, m - 1, d + 1).replaceAll('-', '')}`,
+      `SUMMARY:${escape(t.title)}`,
+      `DESCRIPTION:${escape(t.notes)}`,
+      'END:VEVENT'
+    ]
+  })
+  return ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//PIXEL LIFE//ZH', ...events, 'END:VCALENDAR'].map(fold).join('\r\n') + '\r\n'
+}
+
+;Object.assign(M,{dateKey,monthCells,toICS})
+})();
+;(()=>{
+const { levelFromExp } = M
+// 初版預設，可調整
+const ROOMS = { main: { name: '小客廳', level: 1 }, sun: { name: '臥室', level: 3 }, study: { name: '陽台', level: 6 } }
+const ITEMS = {
+  bed: { name: '貓窩', price: 15, icon: '🧺', act: '呼嚕…睡一下。' },
+  sofa: { name: '沙發', price: 30, icon: '🛋️', act: '這個位子歸我了。' },
+  scratcher: { name: '貓抓板', price: 20, icon: '🪵', act: '抓抓！才不是在討好你。' },
+  plant: { name: '窗邊盆栽', price: 10, icon: '🪴', act: '聞聞…哼，還不錯。' },
+  toy: { name: '毛線球', price: 8, icon: '🧶', act: '只玩一下下喔。' },
+  rug: { name: '地毯', price: 12, act: '踩踩，軟的。' },
+  table: { name: '矮桌', price: 18, act: '桌上的東西…想推。' },
+  shelf: { name: '書架', price: 35, act: '本管家也是讀書貓。' },
+  lamp: { name: '落地燈', price: 25, act: '暖暖的。' },
+  frame: { name: '掛畫', price: 16, act: '畫得沒我好看。' }
+}
+const homeOf = (data) => data.home ?? { owned: [], placed: {} }
+const change = (data, fn) => {
+  const next = structuredClone(data)
+  next.home = structuredClone(homeOf(data))
+  fn(next)
+  return next
+}
+function buyItem(data, id) {
+  if (!ITEMS[id] || homeOf(data).owned.includes(id) || data.coins < ITEMS[id].price) return data
+  return change(data, (n) => { n.coins -= ITEMS[id].price; n.home.owned.push(id) })
+}
+function placeItem(data, id, room, x) {
+  if (!homeOf(data).owned.includes(id) || !ROOMS[room] || levelFromExp(data.experience) < ROOMS[room].level) return data
+  return change(data, (n) => { n.home.placed[id] = { room, x: Math.min(90, Math.max(10, x)) } })
+}
+const storeItem = (data, id) => change(data, (n) => { delete n.home.placed[id] })
+
+;Object.assign(M,{ROOMS,ITEMS,homeOf,buyItem,placeItem,storeItem})
+})();
+;(()=>{
+const { levelFromExp, legacyLevelFromExp } = M
+const { CATEGORIES, DIFFICULTIES } = M
+
+const DATA_VERSION = 2
+
+const isObject = (v) => v !== null && typeof v === 'object' && !Array.isArray(v)
+const isCount = (v) => Number.isSafeInteger(v) && v >= 0
+const hasKeys = (v, keys) => isObject(v) && keys.every((k) => Object.hasOwn(v, k))
+
+function check(ok, message) {
+  if (!ok) throw new Error(message)
+}
+
+// 純函式：只檢查，不修改傳入資料
+function validateData(data, version = DATA_VERSION) {
+  check(isObject(data), '資料格式不正確')
+  check(data.version === version, '資料版本不符')
+  check(hasKeys(data, ['version', 'experience', 'level', 'tasks', 'calendar', 'achievements', 'settings']), '根欄位缺失')
+  check(isCount(data.experience), 'EXP 不正確')
+  check(data.level === levelFromExp(data.experience) || data.level === legacyLevelFromExp(data.experience), '等級與 EXP 不一致')
+  check(Array.isArray(data.tasks), '任務清單不正確')
+  const ids = new Set()
+  for (const t of data.tasks) {
+    check(hasKeys(t, ['id', 'title', 'completed', 'exp', 'expClaimed']), '任務欄位缺失')
+    check(Number.isSafeInteger(t.id) && !ids.has(t.id), '任務 ID 不正確或重複')
+    check(typeof t.title === 'string' && t.title.trim(), '任務標題不正確')
+    check(typeof t.completed === 'boolean' && typeof t.expClaimed === 'boolean', '任務狀態型別不正確')
+    check(!t.completed || t.expClaimed, '任務已完成但沒有領獎紀錄')
+    check(isCount(t.exp), '任務 EXP 不正確')
+    ids.add(t.id)
+  }
+  check(Array.isArray(data.calendar) && Array.isArray(data.achievements), '行事曆或成就格式不正確')
+  check(hasKeys(data.settings, ['theme']) && typeof data.settings.theme === 'string', '設定資料不正確')
+  if (data.home !== undefined) {
+    check(isObject(data.home) && Array.isArray(data.home.owned) && isObject(data.home.placed) &&
+      Object.values(data.home.placed).every((p) => isObject(p) && typeof p.room === 'string' && Number.isFinite(p.x)), '家園資料不正確')
+  }
+  if (version === 2) {
+    check(isCount(data.coins) && Array.isArray(data.rewardLedger), 'Coins 或獎勵帳本不正確')
+    const paid = new Set()
+    for (const r of data.rewardLedger) {
+      check(isObject(r) && Number.isSafeInteger(r.taskId) && !paid.has(r.taskId) && isCount(r.exp) && isCount(r.coins) && typeof r.at === 'string', '獎勵紀錄不正確或重複')
+      paid.add(r.taskId)
+    }
+    for (const t of data.tasks) {
+      check(Object.hasOwn(CATEGORIES, t.category) && Object.hasOwn(DIFFICULTIES, t.difficulty) && typeof t.notes === 'string' && /^(\d{4}-\d{2}-\d{2})?$/.test(t.date), '任務欄位不正確')
+      check(!paid.has(t.id) || t.expClaimed, '領獎紀錄與任務不一致')
+    }
+  }
+  return data
+}
+
+function parseBackup(text) {
+  const backup = JSON.parse(text)
+  check(isObject(backup), '備份格式不正確')
+  const { backupDate, backupVersion, ...data } = backup
+  check(backupVersion === 1 && typeof backupDate === 'string' && !Number.isNaN(Date.parse(backupDate)), '備份資訊缺失或版本不符')
+  return validateData(data)
+}
+
+;Object.assign(M,{DATA_VERSION,validateData,parseBackup})
+})();
+;(()=>{
+const { validateData } = M
+const { levelFromExp } = M
+
+const ROOT = ['version', 'experience', 'level', 'tasks', 'calendar', 'achievements', 'settings', 'home', 'coins', 'rewardLedger']
+const TASK = ['id', 'title', 'completed', 'exp', 'expClaimed', 'category', 'difficulty', 'date', 'notes']
+
+// 只分析，不寫入。無法安全升級時丟出錯誤。
+function planUpgrade(text) {
+  const parsed = JSON.parse(text)
+  const { backupDate, backupVersion, ...data } = parsed ?? {}
+  if (![1, 2].includes(data.version) || !Array.isArray(data.tasks)) throw new Error('版本或任務清單無法辨識')
+
+  // 以暫時補齊的副本檢查其他欄位是否正常
+  validateData({
+    ...data,
+    tasks: data.tasks.map((t) =>
+      t && typeof t.completed === 'boolean' && (t.expClaimed === undefined || typeof t.expClaimed === 'boolean')
+        ? { ...t, expClaimed: t.completed || t.expClaimed === true }
+        : t)
+  }, data.version)
+  if (data.version === 1 && (['coins', 'rewardLedger'].some((k) => k in data) || data.tasks.some((t) => ['category', 'difficulty', 'date', 'notes'].some((k) => k in t)))) {
+    throw new Error('舊資料含有與新版同名的欄位，已停止升級')
+  }
+
+  // 已確定領過的 EXP；剩下的 surplus 才可能來自無法判斷的任務
+  const known = data.tasks
+    .filter((t) => t.expClaimed === true || (t.expClaimed === undefined && t.completed))
+    .reduce((sum, t) => sum + t.exp, 0)
+  const surplus = data.experience - known
+
+  const changes = []
+  const questions = []
+  for (const t of data.tasks) {
+    if (t.expClaimed === undefined && t.completed) changes.push({ id: t.id, title: t.title, value: true })
+    else if (t.expClaimed === undefined && surplus < t.exp) changes.push({ id: t.id, title: t.title, value: false })
+    else if (t.expClaimed === undefined || (t.completed && !t.expClaimed)) {
+      questions.push({ id: t.id, title: t.title, exp: t.exp, completed: t.completed })
+    }
+  }
+  const unknown = [
+    ...Object.keys(data).filter((k) => !ROOT.includes(k)),
+    ...new Set(data.tasks.flatMap((t) => Object.keys(t).filter((k) => !TASK.includes(k))))
+  ]
+  return { data, surplus, changes, questions, unknown }
+}
+
+// answers: { [taskId]: 'claimed' | 'award' | 'unclaimed' }。永遠不扣 EXP。
+function buildUpgrade(plan, answers = {}) {
+  const next = structuredClone(plan.data)
+  for (const c of plan.changes) next.tasks.find((t) => t.id === c.id).expClaimed = c.value
+  let awarded = 0
+  for (const q of plan.questions) {
+    const a = answers[q.id]
+    const allowed = q.completed ? ['claimed', 'award'] : ['claimed', 'unclaimed']
+    if (!allowed.includes(a)) throw new Error(`請先選擇「${q.title}」的處理方式`)
+    next.tasks.find((t) => t.id === q.id).expClaimed = a !== 'unclaimed'
+    if (a === 'award') awarded += q.exp
+  }
+  if (awarded) {
+    next.experience += awarded
+    next.level = levelFromExp(next.experience)
+  }
+  if (next.version === 1) {
+    Object.assign(next, { version: 2, coins: 0, rewardLedger: [] })
+    next.tasks = next.tasks.map((t) => ({ ...t, category: 'life', difficulty: 'normal', date: '', notes: '' }))
+  }
+  return validateData(next)
+}
+
+;Object.assign(M,{planUpgrade,buildUpgrade})
+})();
+;(()=>{
+const { DATA_VERSION, validateData } = M
+
+const STORAGE_KEY = 'pixel-life-data'
+
+const initialData = {
+  version: DATA_VERSION,
+  experience: 0,
+  level: 1,
+  tasks: [],
+  coins: 0,
+  rewardLedger: [],
+  calendar: [],
+  achievements: [],
+  settings: { theme: 'default' }
+}
+
+function createDatabase(getStorage) {
+  const readRaw = () => getStorage().getItem(STORAGE_KEY)
+
+  function saveData(data) {
+    try {
+      validateData(data)
+      getStorage().setItem(STORAGE_KEY, JSON.stringify(data))
+      return true
+    } catch (error) {
+      console.error('儲存資料失敗：', error)
+      return false
+    }
+  }
+
+  // 只有完全沒有資料時才寫入；任何異常都直接丟出，不寫入
+  function loadData() {
+    const raw = readRaw()
+    if (raw === null) {
+      const data = structuredClone(initialData)
+      if (!saveData(data)) throw new Error('首次建立資料失敗')
+      return data
+    }
+    return validateData(JSON.parse(raw))
+  }
+
+  // 覆蓋前先另存原始字串；任何一步失敗就還原
+  function replaceData(expectedRaw, next) {
+    validateData(next)
+    const storage = getStorage()
+    if (readRaw() !== expectedRaw) throw new Error('資料已在其他地方變更，請重新整理')
+    if (expectedRaw !== null) {
+      const backupKey = `${STORAGE_KEY}-backup-${Date.now()}`
+      storage.setItem(backupKey, expectedRaw)
+      if (storage.getItem(backupKey) !== expectedRaw) throw new Error('原始備份失敗，已停止')
+    }
+    try {
+      storage.setItem(STORAGE_KEY, JSON.stringify(next))
+      validateData(JSON.parse(readRaw()))
+    } catch (error) {
+      if (readRaw() !== expectedRaw) storage.setItem(STORAGE_KEY, expectedRaw)
+      throw new Error('寫入失敗，原始資料已保留', { cause: error })
+    }
+  }
+
+  return { loadData, saveData, readRaw, replaceData }
+}
+
+const { loadData, saveData, readRaw, replaceData } = createDatabase(() => localStorage)
+
+;Object.assign(M,{createDatabase,loadData,saveData,readRaw,replaceData})
+})();
+;(()=>{
+const { planUpgrade, buildUpgrade } = M
+
+const el = (tag, text) => Object.assign(document.createElement(tag), { textContent: text })
+
+// 匯入前並排顯示「目前 → 備份」，讓使用者看得出會少掉什麼
+function compare(source, current, next) {
+  const now = JSON.parse(current)
+  const date = JSON.parse(source).backupDate
+  const rows = [['任務', (d) => d.tasks.length], ['EXP', (d) => d.experience], ['Coins', (d) => d.coins ?? 0], ['家具', (d) => d.home?.owned.length ?? 0]]
+  return [
+    el('p', `備份時間：${date ? new Date(date).toLocaleString('zh-TW') : '檔案未記錄'}`),
+    ...rows.map(([name, get]) => el('p', `${name}：目前 ${get(now)} → 匯入後 ${get(next)}${get(next) < get(now) ? '（會變少）' : ''}`)),
+    el('p', '匯入會整份取代目前資料，不會合併。')
+  ]
+}
+
+function showUpgrade(app, { source, current, mode, download, replaceData }) {
+  const plan = planUpgrade(source)
+  const box = el('div', '')
+  box.className = 'error-message'
+  box.append(
+    el('h2', mode === 'import' ? '確認匯入備份' : '舊資料需要升級'),
+    el('p', '按下確認前，資料不會改變。'),
+    ...(mode === 'import' && plan.data.version === 2 ? compare(source, current, plan.data) : [el('p', `資料版本：${plan.data.version} → 2。舊任務預設分類「生活」、難度「普通」、未排日期；原 EXP 不變，Coins 從 0 起（不追溯）。任務 ${plan.data.tasks.length} 筆，EXP ${plan.data.experience}。`)]),
+    el('p', `行事曆 ${plan.data.calendar.length} 筆、成就 ${plan.data.achievements.length} 筆，原樣保留。`),
+    el('p', `無法辨識的欄位（原樣保留）：${plan.unknown.join('、') || '無'}`)
+  )
+  for (const c of plan.changes) box.append(el('p', `「${c.title}」補上 expClaimed=${c.value}（${c.value ? '已領獎' : '未領獎'}）`))
+
+  const selects = plan.questions.map((q) => {
+    const label = el('label', `「${q.title}」無法確認是否領過 ${q.exp} EXP：`)
+    const select = document.createElement('select')
+    const other = q.completed ? ['award', `沒領過，補發 ${q.exp} EXP`] : ['unclaimed', '沒領過，完成時再發']
+    for (const [value, text] of [['', '請選擇'], ['claimed', '已領過，EXP 不變'], other]) {
+      select.append(Object.assign(el('option', text), { value }))
+    }
+    label.append(select)
+    box.append(label)
+    return [q.id, select]
+  })
+
+  const backup = el('button', '下載原始資料備份')
+  backup.onclick = () => download(current ?? source, 'pixel-life-before-upgrade.json')
+  const apply = el('button', mode === 'import' ? '確認覆蓋目前資料' : '同意並升級')
+  apply.onclick = () => {
+    try {
+      const next = buildUpgrade(plan, Object.fromEntries(selects.map(([id, s]) => [id, s.value])))
+      if (!confirm(`將寫入 ${next.tasks.length} 筆任務、EXP ${next.experience}。確定嗎？`)) return
+      replaceData(current, next)
+      location.reload()
+    } catch (error) {
+      alert(error.message)
+    }
+  }
+  const cancel = el('button', '取消')
+  cancel.onclick = () => location.reload()
+  box.append(backup, apply, cancel)
+  app.replaceChildren(box)
+}
+
+;Object.assign(M,{showUpgrade})
+})();
+;(()=>{
+const el = (tag, text = '', props = {}) => Object.assign(document.createElement(tag), { textContent: text, ...props })
+
+async function copy(text) {
+  try {
+    await navigator.clipboard.writeText(text)
+    return true
+  } catch {
+    const box = el('textarea')
+    box.value = text
+    document.body.append(box)
+    box.select()
+    const ok = document.execCommand('copy')
+    box.remove()
+    return ok
+  }
+}
+
+// 新增任務後詢問是否複製，方便貼到手機行事曆
+function askCopy(anchor, task) {
+  anchor.parentElement.querySelector('.copy-ask')?.remove()
+  const text = [task.title, task.date && `日期：${task.date}`, task.notes && `備註：${task.notes}`].filter(Boolean).join('\n')
+  const panel = el('div', '', { className: 'copy-ask task-item' })
+  const message = el('p', `已新增「${task.title}」。要複製到行事曆嗎？`)
+  const yes = el('button', '複製', { type: 'button' })
+  yes.onclick = async () => {
+    if (await copy(text)) {
+      message.textContent = '已複製。打開 iPhone 行事曆按「＋」貼上，日期要自己選。'
+      yes.remove()
+      no.textContent = '關閉'
+    } else {
+      message.textContent = '無法自動複製，請長按下面文字複製。'
+      panel.append(el('textarea', text, { readOnly: true, rows: 3 }))
+    }
+  }
+  const no = el('button', '不用', { type: 'button', onclick: () => panel.remove() })
+  panel.append(message, yes, no)
+  anchor.after(panel)
+}
+
+;Object.assign(M,{askCopy})
+})();
+;(()=>{
+const { CATEGORIES, DIFFICULTIES, today, saveTask, toggleTask, removeTask, copyTask } = M
+
+const { askCopy } = M
+const options = (entries) => entries.map(([v, l]) => `<option value="${v}">${l}</option>`).join('')
+const radios = (name, entries) => entries.map(([v, l]) => `<label class="chip"><input type="radio" name="${name}" value="${v}"><span>${l}</span></label>`).join('')
+
+function mountTasks(root, getData, commit) {
+  root.innerHTML = `<h2>任務</h2>
+    <form class="task-form">
+      <fieldset data-step="0"><button type="button" data-new>＋ 新增任務</button></fieldset>
+      <fieldset data-step="1"><input name="title" placeholder="今天想完成什麼？" required><button>下一步</button><button type="reset">取消</button></fieldset>
+      <fieldset data-step="2"><legend>這是哪一類？</legend>${radios('category', Object.entries(CATEGORIES))}<button type="reset">取消</button></fieldset>
+      <fieldset data-step="3"><legend>難度呢？</legend>${radios('difficulty', Object.entries(DIFFICULTIES).map(([k, d]) => [k, d.label]))}
+        <details><summary>日期與備註（可不填）</summary><input name="date" type="date" aria-label="日期"><textarea name="notes" placeholder="備註"></textarea></details>
+        <button>完成</button><button type="reset">取消</button></fieldset>
+    </form>
+    <details class="task-box"><summary>我的任務</summary>
+    <details><summary>搜尋與篩選</summary><div class="task-form"><input id="task-search" placeholder="搜尋">
+      <select id="task-filter">${options([['all', '全部'], ['today', '今日'], ['open', '待辦'], ['done', '已完成'], ['overdue', '逾期']])}</select></div></details>
+    <div id="task-list"></div></details>`
+  const form = root.querySelector('form')
+  const search = root.querySelector('#task-search')
+  const filter = root.querySelector('#task-filter')
+  const list = root.querySelector('#task-list')
+  let editing, step
+  const go = (n) => { step = n; form.querySelectorAll('[data-step]').forEach((f) => { f.hidden = Number(f.dataset.step) !== n }) }
+  form.addEventListener('click', (e) => { if (e.target.name === 'category') go(3) })
+
+  form.querySelector('[data-new]').onclick = () => { go(1); form.elements.title.focus() }
+
+  function reset() {
+    go(0)
+    form.querySelector('details').open = false
+    editing = undefined
+    form.reset()
+    form.elements.date.value = today()
+    form.elements.difficulty.value = 'normal'
+    form.elements.category.value = 'work'
+  }
+
+  let opened = null
+  function render() {
+    const match = {
+      all: () => true,
+      today: (t) => t.date === today(),
+      open: (t) => !t.completed,
+      done: (t) => t.completed,
+      overdue: (t) => !t.completed && t.date && t.date < today()
+    }[filter.value]
+    const tasks = getData().tasks
+      .filter((t) => match(t) && (t.title + t.notes).includes(search.value.trim()))
+      .sort((a, b) => a.completed - b.completed || (a.date || '9999').localeCompare(b.date || '9999'))
+    root.querySelector('.task-box > summary').textContent = `我的任務（${getData().tasks.filter((t) => !t.completed).length} 件待辦）`
+    list.replaceChildren(...tasks.map((task) => {
+      const row = document.createElement('div')
+      row.className = 'task-item'
+      const info = document.createElement('button')
+      info.type = 'button'
+      info.className = 'task-info'
+      info.setAttribute('aria-expanded', String(opened === task.id))
+      info.onclick = () => { opened = opened === task.id ? null : task.id; render() }
+      info.textContent = opened !== task.id ? `${task.completed ? '✓ ' : ''}${task.title}` : `${task.title}｜${CATEGORIES[task.category]}・${DIFFICULTIES[task.difficulty].label}・${task.date || '未排日期'}${task.notes ? `｜${task.notes}` : ''}`
+      const button = (label, action) => Object.assign(document.createElement('button'), { textContent: label, onclick: action })
+      row.append(
+        info,
+        button(task.completed ? '重開' : '完成', () => commit(toggleTask(getData(), task.id))),
+        button('編輯', () => {
+          editing = task.id
+          for (const key of ['title', 'date', 'category', 'difficulty', 'notes']) form.elements[key].value = task[key]
+          go(1)
+          form.scrollIntoView()
+        }),
+        button('再建一份', () => commit(copyTask(getData(), task.id))),
+        button('刪除', () => confirm(`刪除「${task.title}」？已領獎勵會保留。`) && commit(removeTask(getData(), task.id)))
+      )
+      if (opened !== task.id) [...row.children].slice(1).forEach((el) => { el.hidden = true })
+      return row
+    }))
+    if (!tasks.length) list.textContent = '目前沒有符合的任務。'
+  }
+
+  form.onsubmit = (event) => {
+    event.preventDefault()
+    const fields = Object.fromEntries(new FormData(form))
+    fields.title = fields.title.trim()
+    if (step < 3) { if (fields.title) go(2); return }
+    const isNew = !editing
+    if (fields.title && commit(saveTask(getData(), fields, editing))) {
+      reset()
+      if (isNew) askCopy(form, fields)
+    }
+  }
+  form.querySelectorAll('[type=reset]').forEach((b) => { b.onclick = (event) => { event.preventDefault(); reset() } })
+  search.oninput = filter.onchange = render
+  reset()
+  return render
+}
+
+;Object.assign(M,{mountTasks})
+})();
+;(()=>{
+const { monthCells, toICS } = M
+const { CATEGORIES, DIFFICULTIES, today, saveTask, toggleTask } = M
+
+const { askCopy } = M
+const el = (tag, text = '', props = {}) => Object.assign(document.createElement(tag), { textContent: text, ...props })
+
+function mountCalendar(root, getData, commit, download) {
+  let selected = today()
+  const title = el('h3')
+  const grid = el('div', '', { className: 'calendar-grid' })
+  const soon = el('p')
+  const day = el('div')
+  const input = el('input', '', { placeholder: '在這天新增任務', required: true })
+  const form = el('form', '', { className: 'task-form' })
+  form.append(input, el('button', '新增'))
+  form.onsubmit = (event) => {
+    event.preventDefault()
+    const name = input.value.trim()
+    if (name && commit(saveTask(getData(), { title: name, category: 'life', difficulty: 'normal', date: selected, notes: '' }))) {
+      input.value = ''
+      askCopy(form, { title: name, date: selected })
+    }
+  }
+  const move = (step) => {
+    const [y, m] = selected.split('-').map(Number)
+    selected = new Date(Date.UTC(y, m - 1 + step, 1)).toISOString().slice(0, 10)
+    render()
+  }
+  const bar = el('div', '', { className: 'calendar-bar' })
+  bar.append(
+    el('button', '上月', { onclick: () => move(-1) }),
+    title,
+    el('button', '下月', { onclick: () => move(1) })
+  )
+  const exportButton = el('button', '匯出 ICS（單向）', {
+    className: 'calendar-export',
+    onclick: () => {
+      if (!getData().tasks.some((t) => t.date)) return alert('沒有已排日期的任務。')
+      download(toICS(getData().tasks), 'pixel-life.ics', 'text/calendar')
+    }
+  })
+  const more = el('details', '', { className: 'day-box' })
+  const moreTitle = el('summary')
+  more.append(moreTitle, day, form, soon, exportButton)
+  root.replaceChildren(el('h2', '行事曆'), bar, grid, more)
+
+  function render() {
+    const [y, m] = selected.split('-').map(Number)
+    const tasks = getData().tasks
+    const now = today()
+    title.textContent = `${y} 年 ${m} 月`
+    grid.replaceChildren(
+      ...[...'日一二三四五六'].map((d) => el('b', d)),
+      ...monthCells(y, m - 1).map((key) => {
+        if (!key) return el('span')
+        const due = tasks.filter((t) => t.date === key)
+        const open = due.filter((t) => !t.completed).length
+        const mark = !due.length ? '' : !open ? '✓' : key < now ? `!${open}` : `•${open}`
+        const cell = el('button', `${Number(key.slice(8))}\n${mark}`, { onclick: () => { selected = key; more.open = false; render() } })
+        cell.setAttribute('aria-pressed', key === selected)
+        if (key === now) cell.className = 'is-today'
+        return cell
+      })
+    )
+    const openTasks = tasks.filter((t) => t.date && !t.completed)
+    const limit = new Date(Date.parse(now) + 7 * 864e5).toISOString().slice(0, 10)
+    soon.textContent = `逾期 ${openTasks.filter((t) => t.date < now).length} 項｜7 天內到期 ${openTasks.filter((t) => t.date >= now && t.date <= limit).length} 項`
+
+    const list = tasks.filter((t) => t.date === selected)
+    moreTitle.textContent = `${Number(selected.slice(5, 7))}/${Number(selected.slice(8))} 的任務（${list.length} 件）`
+    day.replaceChildren(...list.map((t) => {
+      const item = el('details')
+      const status = t.completed ? '已完成' : t.date < now ? '逾期' : '待辦'
+      item.append(
+        el('summary', `${t.title}（${status}）`),
+        el('p', `${CATEGORIES[t.category]}・${DIFFICULTIES[t.difficulty].label}　${t.notes}`),
+        el('button', t.completed ? '重開' : '完成', { onclick: () => commit(toggleTask(getData(), t.id)) })
+      )
+      return item
+    }))
+    if (!list.length) day.append(el('p', '這天沒有任務。'))
+  }
+  return render
+}
+
+;Object.assign(M,{mountCalendar})
+})();
+;(()=>{
+const { ROOMS, ITEMS, homeOf, buyItem, placeItem, storeItem } = M
+const { levelFromExp } = M
+
+const CAT = `<svg viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true">
+<g class="sit"><path fill="#1f1b1d" d="M2 0h2v1h1v1h6V1h1V0h2v3h1v6h-1v1h-1v1h1V9h2v5h-2v2H3v-1H2v-5H1V9H0V3h2z"/>
+<path fill="#fff8ee" d="M7 2h2v3h2v1h2v3h-1v1H4V9H3V6h2V5h2zM5 10h6v3h-1v2H9v-2H7v2H6v-2H5z"/>
+<path fill="#8fc46a" d="M3 4h2v2H3zM11 4h2v2h-2z"/><path fill="#e8908c" d="M7 7h2v1H7zM3 1h1v1H3zM12 1h1v1h-1z"/><path fill="#1f1b1d" d="M4 4h1v2H4zM11 4h1v2h-1zM7 9h2v1H7z"/></g><g class="nap"><path fill="#1f1b1d" d="M1 6h2v1h1v1h2V7h1V6h2v2h5v1h2v2h1v4H2v-1H1v-1H0V9h1z"/><path fill="#fff8ee" d="M3 9h2v2h2v1h1v2H1v-2h1v-1h1zM9 13h4v2H9z"/><path fill="#1f1b1d" d="M2 11h2v1H2zM5 11h1v1H5z"/><path fill="#e8908c" d="M3 12h2v1H3z"/><path fill="#fff8ee" d="M11 1h4v1h-1v1h-1v1h2v1h-4V4h1V3h1V2h-2zM8 4h3v1H9v1h2v1H8V6h2V5H8z"/></g></svg>`
+
+// 等角小方塊：[x, y, 寬, 高, 顏色]，y 是底部菱形中心
+const box = ([x, y, w, h, c]) => {
+  const a = w / 2, b = w / 4, t = y - h
+  return `<path fill="${c}" d="M${x} ${t - b}l${a} ${b}v${h}l${-a} ${b}l${-a} ${-b}v${-h}z"/><path opacity=".18" d="M${x - a} ${t}l${a} ${b}v${h}l${-a} ${-b}z"/><path opacity=".34" d="M${x} ${t + b}l${a} ${-b}v${h}l${-a} ${b}z"/>`
+}
+const ART = {
+  bed: [[24, 38, 40, 8, '#c9695a'], [24, 31, 26, 3, '#f7dcc0']],
+  sofa: [[30, 32, 28, 24, '#d99a6c'], [22, 38, 34, 12, '#f0c295']],
+  scratcher: [[24, 40, 28, 4, '#8a5a3a'], [24, 36, 10, 24, '#d9b27c'], [24, 12, 20, 4, '#8a5a3a']],
+  plant: [[24, 40, 18, 12, '#b9603f'], [24, 27, 28, 10, '#3f9b68'], [24, 16, 16, 8, '#5cc07f']],
+  toy: [[24, 38, 18, 10, '#d9a94f'], [34, 42, 10, 3, '#d9a94f']],
+  rug: [[24, 34, 46, 2, '#3f8f7f'], [24, 32, 30, 1, '#8fc4ae']],
+  table: [[14, 39, 6, 12, '#8a5a3a'], [34, 39, 6, 12, '#8a5a3a'], [24, 28, 40, 4, '#f5dfb4'], [24, 23, 10, 5, '#c94a43']],
+  shelf: [[24, 39, 30, 34, '#8a4a30'], [24, 16, 22, 5, '#e7c98f'], [24, 30, 22, 5, '#6f9bb0']],
+  lamp: [[24, 40, 16, 3, '#4a3b35'], [24, 37, 4, 24, '#4a3b35'], [24, 14, 22, 11, '#ffe3a0']],
+  frame: [[24, 34, 26, 22, '#b9603f'], [24, 31, 18, 16, '#9fd0e0']]
+}
+const icon = (id) => `<svg viewBox="0 0 48 48" shape-rendering="crispEdges" aria-hidden="true">${ART[id].map(box).join('')}</svg>`
+const SPOTS = [[27, 52], [39, 44], [61, 44], [73, 52], [36, 66], [66, 66]]
+const spot = (x) => SPOTS[SLOTS.indexOf(slotOf(x))]
+const greens = [0, 1, 2, 3, 4].map((i) => box([26 + i * 30, 202 + i * 15, 20, 10, '#2f9e6e']) + box([26 + i * 30, 189 + i * 15, 6, 3, '#f08fb4'])).join('')
+const SCENE = `<svg class="scene" viewBox="0 0 360 270" preserveAspectRatio="none" shape-rendering="crispEdges" aria-hidden="true">
+<path class="wall-l" d="M10 175V80L180 0v90z"/><path class="wall-r" d="M180 0l170 80v95L180 90z"/>
+<path fill="#8f3f28" d="M10 175v-35l170-85l170 85v35L180 90z"/>
+<path fill="#a85a3a" d="M180 90l170 85l-170 85L10 175z"/><path stroke="#8f482f" fill="none" d="M38 161l170 85M67 147l170 85M95 132l170 85M123 118l170 85M152 104l170 85"/>
+<path fill="#d96a38" d="M10 80L180 0l170 80v-9L180-9L10 71z"/>
+<path fill="#f7f0cf" stroke="#8a4a30" stroke-width="4" d="M232 37l76 36v48l-76-36z"/><path stroke="#5cc07f" stroke-width="12" stroke-dasharray="14 5" fill="none" d="M237 52l66 31M237 72l66 31"/>
+<path fill="#8a4a30" d="M70 130V68l38-18v62z"/><path fill="#6f9b8a" d="M76 118V72l26-12v46z"/><circle cx="98" cy="88" r="3" fill="#ffe3a0"/>
+<path fill="#b9603f" stroke="#f7dcc0" stroke-width="2" d="M118 45l20-9v22l-20 9zM146 32l20-9v22l-20 9zM198 24l20 9v22l-20-9z"/><path fill="#3f8f7f" d="M180 132l62 31l-62 31l-62-31z"/><path fill="none" stroke="#8fc4ae" stroke-width="3" d="M180 140l46 23l-46 23l-46-23z"/>
+<path fill="#2bb673" d="M0 180l180 90v-18L12 168z"/>${greens}</svg>`
+const SLOTS = [10, 26, 42, 58, 74, 90]
+const slotOf = (x) => SLOTS.reduce((a, b) => (Math.abs(b - x) < Math.abs(a - x) ? b : a))
+
+const FLOOR = 'M180 90l170 85l-170 85L10 175z'
+const WALLS = '<path class="wall-l" d="M10 175V80L180 0v90z"/><path class="wall-r" d="M180 0l170 80v95L180 90z"/><path fill="#d96a38" d="M10 80L180 0l170 80v-9L180-9L10 71z"/>'
+const wrap = (body) => `<svg class="scene" viewBox="0 0 360 270" preserveAspectRatio="none" shape-rendering="crispEdges" aria-hidden="true">${body}</svg>`
+const boxes = (list) => list.map(box).join('')
+const SCENES = {
+  main: SCENE,
+  // 臥室：夜窗、窗簾、床、床頭燈、衣櫃
+  sun: wrap(`${WALLS}<path fill="#6f5a78" d="${FLOOR}"/>
+    <path fill="#2e3a5c" stroke="#f7dcc0" stroke-width="4" d="M225 34l70 33v45l-70-33z"/><path fill="#ffe9a8" d="M270 62h10v10h-10zM240 50h3v3h-3zM256 74h3v3h-3z"/>
+    <path fill="#c9695a" d="M214 26l14 7v60l-14-7zM292 63l14 7v60l-14-7z"/>
+    <path fill="#8a4a30" d="M45 148V82l45-21v66z"/><path stroke="#d9b27c" stroke-width="2" d="M67 72v65"/>
+    <path fill="#8fc4ae" d="M180 135l75 37l-75 38l-75-38z"/>
+    ${boxes([[300, 196, 84, 14, '#8a5a3a'], [300, 182, 78, 10, '#f7ecd8'], [288, 170, 50, 5, '#c9695a'], [327, 176, 30, 9, '#fff8ee'], [42, 188, 30, 22, '#8a5a3a'], [42, 164, 4, 10, '#4a3b35'], [42, 154, 22, 14, '#ffe3a0']])}`),
+  // 陽台：天空、欄杆、木棧板、盆栽、燈串
+  study: wrap(`<path fill="#a9d3e6" d="M0 0h360v180H0z"/><path fill="#fff" d="M40 40h50v12H40zM52 30h24v10H52zM255 55h62v11h-62zM270 45h28v10h-28z"/>
+    <path fill="#8f9bb5" d="M20 170v-55h30v30h24v-48h28v40h22v-22h26v55zM210 170v-60h26v25h30v-45h30v70h26v-30h20v40z"/>
+    <path fill="#c58f5c" d="${FLOOR}"/><path stroke="#9b6a43" fill="none" d="M38 189l170-85M67 204l170-85M95 218l170-85M123 232l170-85M152 246l170-85"/>
+    <path stroke="#fff8ee" stroke-width="6" fill="none" d="M10 135l170-85l170 85"/><path stroke="#fff8ee" stroke-width="4" d="M10 135v40M52 114v40M95 93v40M137 72v40M180 50v40M223 72v40M265 93v40M308 114v40M350 135v40"/>
+    <path stroke="#4a3b35" fill="none" d="M0 20Q90 75 180 25Q270 75 360 20"/><path fill="#ffd45c" d="M42 39h7v9h-7zM88 46h7v9h-7zM135 40h7v9h-7zM222 40h7v9h-7zM268 46h7v9h-7zM314 39h7v9h-7z"/>
+    ${boxes([[40, 182, 34, 18, '#b9603f'], [40, 164, 44, 16, '#3f9b68'], [40, 147, 24, 14, '#5cc07f'], [320, 182, 34, 18, '#b9603f'], [320, 164, 40, 14, '#3f9b68'], [320, 150, 16, 8, '#f08fb4'], [180, 108, 26, 10, '#b9603f'], [180, 97, 30, 12, '#5cc07f']])}`)
+}
+// 貓咪只能走在菱形地板內
+const onFloor = (px, py) => {
+  const dx = px - 50, dy = py - 65
+  const k = Math.min(1, 0.8 / (Math.abs(dx) / 47 + Math.abs(dy) / 31 || 1))
+  return [50 + dx * k, 65 + dy * k]
+}
+
+function mountHome(root, getData, commit) {
+  let room = 'main', pos = [50, 80], say = '點地板叫我過去。才不保證每次都理你。', draft = null, picked = null
+  function draw() {
+    const data = getData(), home = homeOf(data), level = levelFromExp(data.experience)
+    const here = Object.entries(draft ?? home.placed).filter(([id, p]) => p.room === room && ITEMS[id])
+    root.innerHTML = `
+      <div class="rooms">${Object.entries(ROOMS).map(([k, r]) => `<button data-room="${k}" class="${k === room ? 'on' : ''}" ${level < r.level ? 'disabled' : ''}>${level < r.level ? `鎖定 Lv.${r.level}` : r.name}</button>`).join('')}</div>
+      <div class="room ${room}">${SCENES[room]}${here.map(([id, p]) => `<button class="furniture ${id} ${id === picked ? 'on' : ''}" data-use="${id}" style="left:${spot(p.x)[0]}%;top:${spot(p.x)[1]}%;z-index:${id === 'rug' ? 1 : spot(p.x)[1]}" aria-label="${ITEMS[id].name}">${icon(id)}</button>`).join('')}
+        ${draft && picked ? SLOTS.map((s, i) => `<button class="spot" data-slot="${s}" style="left:${SPOTS[i][0]}%;top:${SPOTS[i][1]}%">${i + 1}</button>`).join('') : ''}
+        <button class="cat" style="left:${pos[0]}%;top:${pos[1]}%;z-index:${Math.round(pos[1]) + 1}" aria-label="摸摸賓士貓">${CAT}</button></div>
+      <p class="say" aria-live="polite">${say}</p>
+      ${draft ? `<div class="deco"><p>1. 選家具　2. 點房間裡的數字</p>
+        <div class="rooms">${home.owned.filter((id) => ITEMS[id]).map((id) => `<button data-pick="${id}" class="${id === picked ? 'on' : ''}">${ITEMS[id].name}</button>`).join('') || '還沒有家具，先去商店買。'}</div>
+        <div class="rooms">${draft[picked]?.room === room ? '<button data-act="store">收回背包</button>' : ''}<button data-act="save" class="on">儲存</button><button data-act="cancel">取消</button></div></div>`
+      : `<button data-act="edit">裝潢房間</button>
+      <details ${root.querySelector('details')?.open ? 'open' : ''}><summary>家具商店｜${data.coins} Coins</summary>
+      ${Object.entries(ITEMS).map(([id, item]) => `<div class="shop-row"><span>${icon(id)} ${item.name}</span>${home.owned.includes(id) ? '已擁有' : `<button data-buy="${id}" ${data.coins < item.price ? 'disabled' : ''}>${item.price} Coins</button>`}</div>`).join('')}</details>`}`
+  }
+  let timer
+  function walk(to, line, nap = false) {
+    const moved = to !== pos
+    pos = to; say = line
+    const cat = root.querySelector('.cat')
+    Object.assign(cat.style, { left: `${to[0]}%`, top: `${to[1]}%`, zIndex: Math.round(to[1]) + 1 })
+    clearTimeout(timer)
+    cat.classList.remove('sleeping')
+    cat.classList.toggle('walking', moved)
+    timer = setTimeout(() => { cat.classList.remove('walking'); cat.classList.toggle('sleeping', nap) }, moved ? 1500 : 0)
+    root.querySelector('.say').textContent = line
+  }
+  const near = (id) => { const [px, py] = spot(homeOf(getData()).placed[id].x); return onFloor(px, py + 7) }
+  root.addEventListener('click', (e) => {
+    const b = e.target.closest('button'), data = getData()
+    if (!b) {
+      const box = e.target.closest('.room')?.getBoundingClientRect()
+      if (box) walk(onFloor(((e.clientX - box.left) / box.width) * 100, ((e.clientY - box.top) / box.height) * 100), '來了來了。')
+      return
+    }
+    const d = b.dataset
+    if (d.room) { room = d.room; draw() }
+    else if (draft) {
+      if (d.pick || d.use) picked = d.pick || d.use
+      else if (d.slot) {
+        const s = Number(d.slot)
+        if (Object.entries(draft).some(([id, p]) => id !== picked && p.room === room && slotOf(p.x) === s)) say = '那格有東西了，換一格。'
+        else { draft[picked] = { room, x: s }; say = '放好了，記得儲存。' }
+      } else if (d.act === 'store') { if (confirm(`把${ITEMS[picked].name}收回背包？`)) delete draft[picked] }
+      else if (d.act === 'save') {
+        let next = data
+        for (const id of Object.keys(homeOf(data).placed)) if (!draft[id]) next = storeItem(next, id)
+        for (const [id, p] of Object.entries(draft)) next = placeItem(next, id, p.room, p.x)
+        draft = picked = null; say = '新家還不錯。'; commit(next)
+      } else if (d.act === 'cancel') { draft = picked = null; say = '維持原樣。' }
+      draw()
+    }
+    else if (d.use) walk(near(d.use), ITEMS[d.use].act, d.use === 'bed' || d.use === 'sofa')
+    else if (b.classList.contains('cat')) walk(pos, '喵。（勉強讓你摸）')
+    else if (d.act === 'edit') { draft = structuredClone(homeOf(data).placed); draw() }
+    else if (d.buy) commit(buyItem(data, d.buy))
+  })
+  setInterval(() => {
+    if (root.offsetParent && !draft && !matchMedia('(prefers-reduced-motion: reduce)').matches && Math.random() < 0.5) {
+      if (Math.random() < 0.3) return walk(pos, '呼嚕…（睡著了）', true)
+      const u = Math.random() - 0.5, v = Math.random() - 0.5
+      walk(onFloor(50 + (u - v) * 47, 65 + (u + v) * 31), '巡邏中。')
+    }
+  }, 6000)
+  return draw
+}
+
+;Object.assign(M,{mountHome})
+})();
+;(()=>{
+const { levelFromExp } = M
+const { CATEGORIES } = M
+
+// 只看永久紀錄（獎勵帳本、累積 EXP、已擁有家具），解鎖後不會消失，也不另發獎勵
+const BADGES = [
+  ['第一步', '完成 1 個任務', 1, (d) => d.rewardLedger.length],
+  ['小有節奏', '完成 10 個任務', 10, (d) => d.rewardLedger.length],
+  ['生活管家', '完成 50 個任務', 50, (d) => d.rewardLedger.length],
+  ['百件達成', '完成 100 個任務', 100, (d) => d.rewardLedger.length],
+  ['成長中', '達到 Lv.3', 3, (d) => levelFromExp(d.experience)],
+  ['大房子', '達到 Lv.6', 6, (d) => levelFromExp(d.experience)],
+  ['佈置新手', '擁有 1 件家具', 1, (d) => d.home?.owned.length ?? 0],
+  ['收藏家', '擁有 5 件家具', 5, (d) => d.home?.owned.length ?? 0]
+]
+const STAR = '<svg width="32" height="32" viewBox="0 0 8 8" shape-rendering="crispEdges" aria-hidden="true"><path fill="currentColor" d="M3 0h2v3h3v2H6v3H5V7H3v1H2V5H0V3h3z"/></svg>'
+
+function renderAchievements(root, data) {
+  const got = BADGES.filter(([, , goal, value]) => value(data) >= goal).length
+  root.innerHTML = `<h2>我的成就</h2>
+    <div class="task-item">Lv.${levelFromExp(data.experience)}｜累積 ${data.experience} EXP｜${data.coins} Coins<br>徽章 ${got} / ${BADGES.length}</div>
+    <div class="status-grid">${BADGES.map(([name, how, goal, value]) => `<article class="status-card badge ${value(data) >= goal ? 'got' : ''}">${STAR}<h3>${name}</h3><small>${how}<br>${value(data) >= goal ? '已解鎖' : `${value(data)} / ${goal}`}</small></article>`).join('')}</div>
+    <h3>分類成長（目前清單中已完成）</h3>
+    <div class="task-item">${Object.entries(CATEGORIES).map(([key, name]) => `${name} ${data.tasks.filter((t) => t.category === key && t.completed).length}`).join('　')}</div>`
+}
+
+;Object.assign(M,{renderAchievements})
+})();
+;(()=>{
+
+const { renderAchievements } = M
+const { mountHome } = M
+const { loadData, saveData, readRaw, replaceData } = M
+const { mountCalendar } = M
+const { mountTasks } = M
+const { CATEGORIES, today } = M
+const { showUpgrade } = M
+const { MAX_LEVEL, levelFromExp, totalExpForLevel, expForNextLevel } = M
+
+function download(text, name, type = 'application/json') {
+  const url = URL.createObjectURL(new Blob([text], { type }))
+  const link = document.createElement('a')
+  link.href = url
+  link.download = name
+  link.click()
+  setTimeout(() => URL.revokeObjectURL(url), 60000)
+}
+const app = document.querySelector('#app')
+
+let appData
+
+try {
+  appData = loadData()
+} catch (error) {
+  console.error(error)
+
+  app.innerHTML = `
+    <div class="error-message">
+      <h2>資料讀取失敗</h2>
+      <p>為了保護你的原始資料，PIXEL LIFE 已停止載入。</p>
+      <p>你的資料沒有被更動。請勿清除瀏覽器資料，先保存原始資料，再聯絡開發者。</p>
+      <button id="save-raw-button">保存原始資料</button>
+    </div>
+  `
+  document.querySelector('#save-raw-button').addEventListener('click', () => {
+    const raw = readRaw()
+    if (raw !== null) download(raw, 'pixel-life-raw-data.txt')
+  })
+
+  try {
+    const raw = readRaw()
+    showUpgrade(app, { source: raw, current: raw, mode: 'upgrade', download, replaceData })
+  } catch (upgradeError) {
+    console.error(upgradeError)
+  }
+
+  throw error
+}
+function updateExpDisplay() {
+  const exp = appData.experience
+  const level = levelFromExp(exp)
+  const gained = exp - totalExpForLevel(level)
+  const need = expForNextLevel(level)
+  const max = level === MAX_LEVEL
+
+  document.querySelector('#level-display').textContent = `LV. ${String(level).padStart(2, '0')}`
+  document.querySelector('#exp-current').textContent = max ? `${exp} EXP` : `本級 ${gained}/${need}`
+  document.querySelector('#exp-required').textContent = max ? 'MAX' : `還差 ${need - gained}`
+  document.querySelector('#exp-fill').style.width = `${max ? 100 : (gained / need) * 100}%`
+}
+
+app.innerHTML = `
+  <div class="pixel-life">
+    <header class="top-bar">
+      <div>
+        <p class="eyebrow">MY LITTLE WORLD</p>
+        <h1>PIXEL LIFE</h1>
+      </div>
+      <div class="level-panel">
+  <div class="level-badge" id="level-display">LV. 01</div>
+  <div class="exp-info">
+    <div class="exp-text">
+      <span id="exp-current">0 EXP</span>
+      <span id="exp-required">100 EXP</span>
+    </div>
+    <div class="exp-bar">
+      <div class="exp-fill" id="exp-fill"></div>
+    </div>
+  </div>
+</div>
+    </header>
+
+    <main id="home-page">
+      <section id="home-room"></section>
+
+      <section class="status-section">
+        <div class="section-heading">
+          <h2>生活狀態</h2>
+          <span>MY STATUS</span>
+        </div>
+
+        <div class="status-grid" id="status-grid"></div>
+      </section>
+
+      <section class="task-section">
+        <div class="section-heading">
+          <h2>今日小任務</h2>
+          <span>DAILY TASKS</span>
+        </div>
+
+        <div class="task-card"><p id="today-summary"></p></div>
+      </section>
+
+      <section class="quote-card">
+        <p>「不需要每天都很厲害，</p>
+        <p>只要每天都比昨天多一點點。」</p>
+        <span>— YOUR LITTLE WORLD —</span>
+      </section>
+    </main>
+<section id="tasks-page" class="page-hidden">
+  <h2>今日任務</h2>
+  <p>一步一步完成今天想做的事。</p>
+
+  <div class="task-input-area">
+    <input
+      type="text"
+      id="new-task-input"
+      placeholder="輸入今天想完成的任務..."
+    >
+    <button id="add-task-button">新增任務</button>
+  </div>
+
+  <div id="task-list"></div>
+</section>
+
+<section id="calendar-page" class="page-hidden">
+  <h2>生活行事曆</h2>
+  <p>安排生活中的每個重要時刻。</p>
+</section>
+
+<section id="achievements-page" class="page-hidden">
+  <h2>我的成就</h2>
+  <p>記錄每一次小小的進步。</p>
+</section>
+
+<section id="settings-page" class="page-hidden">
+  <h2>生活設定</h2>
+  <p>打造屬於自己的生活空間。</p>
+
+  <div class="settings-section">
+    <h3>資料備份</h3>
+    <p>保存你的任務、經驗值與生活紀錄。</p>
+
+    <button id="export-backup-button">
+      匯出 JSON 備份
+    </button>
+
+    <button id="import-backup-button">
+      匯入 JSON 備份
+    </button>
+
+    <input
+      type="file"
+      id="backup-file-input"
+      accept=".json,application/json"
+      hidden
+    >
+  </div>
+</section>
+    <nav class="bottom-nav" aria-label="主要導覽">
+      <button class="nav-item active" data-page="home">
+        <span><svg width="22" height="22" viewBox="0 0 8 8" shape-rendering="crispEdges" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M3 0h2v1h1v1h1v1h1v1H7v4H5V5H3v3H1V4H0V3h1V2h1V1h1z"/></svg></span>
+        <small>首頁</small>
+      </button>
+      <button class="nav-item" data-page="tasks">
+        <span><svg width="22" height="22" viewBox="0 0 8 8" shape-rendering="crispEdges" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M0 0h8v8H0zM1 1v6h6V1zM2 3h1v1h1V3h1V2h1v2H5v1H4v1H3V5H2z"/></svg></span>
+        <small>任務</small>
+      </button>
+      <button class="nav-item" data-page="calendar">
+        <span><svg width="22" height="22" viewBox="0 0 8 8" shape-rendering="crispEdges" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M1 0h1v1h4V0h1v1h1v7H0V1h1zM1 3v4h6V3zM2 4h1v1H2zM5 4h1v1H5z"/></svg></span>
+        <small>行事曆</small>
+      </button>
+      <button class="nav-item" data-page="achievements">
+        <span><svg width="22" height="22" viewBox="0 0 8 8" shape-rendering="crispEdges" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M3 0h2v2h1v1h2v1H7v1H6v1h1v2H5V7H3v1H1V6h1V5H1V4H0V3h2V2h1z"/></svg></span>
+        <small>成就</small>
+      </button>
+      <button class="nav-item" data-page="settings">
+        <span><svg width="22" height="22" viewBox="0 0 8 8" shape-rendering="crispEdges" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M3 0h2v1h2v2h1v2H7v2H5v1H3V7H1V5H0V3h1V1h2zM3 3v2h2V3z"/></svg></span>
+        <small>設定</small>
+      </button>
+        </nav>
+  </div>
+`
+
+const navItems = document.querySelectorAll('.nav-item')
+
+const pages = {
+  home: document.querySelector('#home-page'),
+  tasks: document.querySelector('#tasks-page'),
+  calendar: document.querySelector('#calendar-page'),
+  achievements: document.querySelector('#achievements-page'),
+  settings: document.querySelector('#settings-page')
+}
+
+navItems.forEach((item) => {
+  item.addEventListener('click', () => {
+    const selectedPage = item.dataset.page
+
+    Object.entries(pages).forEach(([page, element]) => {
+      element.classList.toggle('page-hidden', page !== selectedPage)
+    })
+
+    navItems.forEach((nav) => nav.classList.remove('active'))
+    item.classList.add('active')
+  })
+})
+const exportBackupButton = document.querySelector('#export-backup-button')
+
+exportBackupButton.addEventListener('click', () => {
+  const now = new Date().toISOString()
+  const backup = { ...appData, backupDate: now, backupVersion: 1 }
+  download(JSON.stringify(backup, null, 2), `pixel-life-backup-${now.slice(0, 10)}.json`)
+})
+function commit(next) {
+  const ok = saveData(next)
+  if (ok) appData = next
+  else alert('資料儲存失敗，變更未保存。')
+  renderTasks()
+  updateExpDisplay()
+  return ok
+}
+
+const drawTasks = mountTasks(document.querySelector('#tasks-page'), () => appData, commit)
+const drawCalendar = mountCalendar(document.querySelector('#calendar-page'), () => appData, commit, download)
+
+const drawHome = mountHome(document.querySelector('#home-room'), () => appData, commit)
+
+function renderTasks() {
+  drawHome()
+  renderAchievements(document.querySelector('#achievements-page'), appData)
+  document.querySelector('#status-grid').innerHTML = ['工作', '生活', '健康', '成長'].map((name, i) => {
+    const key = ['work', 'life', 'health', 'growth'][i]
+    const all = appData.tasks.filter((t) => t.category === name || t.category === key)
+    const done = all.filter((t) => t.completed).length
+    return `<article class="status-card ${key}"><h3>${name}</h3><div class="status-bar"><span style="width:${all.length ? (done / all.length) * 100 : 0}%"></span></div><small>全部任務 ${done} / ${all.length} 完成</small></article>`
+  }).join('')
+  drawTasks()
+  drawCalendar()
+  const due = appData.tasks.filter((t) => t.date === today())
+  document.querySelector('#today-summary').textContent =
+    `今日完成 ${due.filter((t) => t.completed).length}/${due.length}｜Coins ${appData.coins}`
+  for (const key of Object.keys(CATEGORIES)) {
+    const all = appData.tasks.filter((t) => t.category === key)
+    const done = all.filter((t) => t.completed).length
+    document.querySelector(`.status-card.${key} .status-bar span`).style.width = `${all.length ? (done / all.length) * 100 : 0}%`
+  }
+}
+
+renderTasks()
+updateExpDisplay()
+const importBackupButton = document.querySelector('#import-backup-button')
+const backupFileInput = document.querySelector('#backup-file-input')
+
+importBackupButton.addEventListener('click', () => {
+  backupFileInput.click()
+})
+
+backupFileInput.addEventListener('change', async () => {
+  const file = backupFileInput.files[0]
+
+  if (!file) return
+
+  try {
+    const text = await file.text()
+    showUpgrade(app, { source: text, current: readRaw(), mode: 'import', download, replaceData })
+
+  } catch (error) {
+    alert('匯入失敗，目前資料沒有變更。' + (error instanceof SyntaxError ? '這個檔案不是有效的 JSON。' : error.message))
+
+  } finally {
+    backupFileInput.value = ''
+  }
+})
+
+
+;Object.assign(M,{})
+})();
+</script><script>if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js')</script></body></html>
